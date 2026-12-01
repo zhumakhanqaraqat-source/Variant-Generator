@@ -1,1 +1,1160 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OZP NEXUS — ОЗП дайындық</title>
+<style>
+:root {
+  --purple: #8c7ae6;
+  --purple-hover: #9c88ff;
+  --pink: #e84393;
+  --bg: #12131c;
+  --card-bg: #1e1f2c;
+  --card-border: #2d2f45;
+  --text: #f5f6fa;
+  --muted: #a4b0be;
+  --border: #2f3640;
+  --green: #2ed573;
+  --red: #ff4757;
+  --yellow: #ffa502;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color:var(--text);
+  background:var(--bg);
+}
+button,input,select,textarea {font:inherit}
+button {cursor:pointer}
+.layout {display:flex;min-height:100vh}
+.sidebar {
+  width:260px;
+  background:#181924;
+  border-right:1px solid var(--card-border);
+  padding:25px 20px;
+  flex-shrink:0;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+}
+.logo {font-size:24px;font-weight:900;color:var(--purple)}
+.logo span {color:var(--pink)}
+.logo-small {font-size:11px;color:var(--muted);margin-top:5px;letter-spacing: 0.5px;}
+.nav-title {
+  margin:25px 10px 10px;
+  color:#718093;
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:1.5px;
+}
+.nav {
+  display:flex;gap:12px;align-items:center;
+  padding:12px 14px;margin:6px 0;
+  border-radius:12px;color:var(--muted);
+  cursor:pointer;font-size:14px;transition: 0.2s;
+}
+.nav:hover,.nav.active {
+  background:rgba(140, 122, 230, 0.15);
+  color:var(--purple-hover);
+  font-weight:600;
+}
+.main {flex:1;min-width:0;padding:30px 40px 50px}
+.topbar {
+  display:flex;justify-content:space-between;align-items:center;
+  gap:15px;margin-bottom:30px;
+}
+.topbar h2 {margin:0;font-size:24px;color: var(--text);}
+.topbar p {margin:5px 0 0;color:var(--muted);font-size:14px}
+.avatar {
+  width:46px;height:46px;border-radius:14px;
+  background:#2f3542;display:grid;place-items:center;font-size:22px;
+  border:1px solid var(--card-border);
+}
+.hero {
+  background:linear-gradient(135deg, #4834d4, #686de0);
+  color: white;
+  padding:35px;border-radius:24px;
+  display:flex;justify-content:space-between;align-items:center;
+  gap:20px;overflow:hidden;
+  box-shadow: 0 10px 25px rgba(72, 52, 212, 0.3);
+}
+.hero h1 {font-size:clamp(24px,3vw,34px);margin:0 0 12px;line-height:1.2}
+.hero p {color:rgba(255,255,255,0.9);line-height:1.6;max-width:500px;font-size:14px}
+.hero-art {font-size:80px}
+.btn {
+  border:0;border-radius:12px;padding:12px 20px;
+  background:var(--purple);color:white;font-weight:600;
+  transition: 0.2s;box-shadow: 0 4px 12px rgba(140,122,230,0.3);
+}
+.btn:hover {background:var(--purple-hover);transform: translateY(-1px);}
+.btn-light {background:var(--card-bg);color:var(--text);border:1px solid var(--card-border);}
+.btn-light:hover {background:#2d2f45;}
+.btn-danger {background:var(--red);color:white;}
+.btn:disabled {opacity:.45;cursor:not-allowed;transform: none;}
+.section-head {
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px;margin:30px 0 16px;
+}
+.section-head h2 {font-size:20px;margin:0}
+.grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card {
+  background:var(--card-bg);border:1px solid var(--card-border);
+  border-radius:20px;padding:24px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+.subject-card {transition:.25s}
+.subject-card:hover {border-color:var(--purple);box-shadow: 0 8px 25px rgba(140, 122, 230, 0.2);}
+.subject-icon {
+  width:52px;height:52px;border-radius:16px;
+  display:grid;place-items:center;font-size:24px;margin-bottom:16px;
+}
+.lilac {background:rgba(140, 122, 230, 0.2);color:var(--purple-hover)}
+.rose {background:rgba(232, 67, 147, 0.2);color:var(--pink)}
+.mint {background:rgba(46, 213, 115, 0.2);color:var(--green)}
+.subject-card h3 {margin:0 0 8px;font-size:18px}
+.muted {color:var(--muted);font-size:13px;line-height:1.6}
+.stat {font-size:28px;font-weight:800;margin:10px 0 4px;color:var(--purple-hover)}
+.progress {
+  height:8px;background:var(--bg);border-radius:20px;overflow:hidden;margin-top:14px;
+}
+.progress div {height:100%;background:linear-gradient(90deg,var(--purple),var(--pink));border-radius: 20px;}
+.stats {margin-top:20px}
+.toolbar {display:flex;gap:12px;flex-wrap:wrap;margin:20px 0; align-items: center;}
+input,select,textarea {
+  border:1px solid var(--card-border);border-radius:12px;
+  padding:12px 14px;background:#181924;color:var(--text);width:100%;
+  transition: 0.2s;
+}
+input:focus,select:focus,textarea:focus {outline:none;border-color:var(--purple);box-shadow: 0 0 0 3px rgba(140,122,230,0.2)}
+.toolbar input {flex:1;min-width:180px}
+.toolbar select {width:auto;min-width:160px}
+.question-card {margin-bottom:16px}
+.question-top {display:flex;justify-content:space-between;gap:12px;margin-bottom: 8px;}
+.tag {
+  display:inline-block;background:rgba(140, 122, 230, 0.2);color:var(--purple-hover);
+  padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;
+}
+.context-box {
+  background: rgba(255, 165, 0, 0.1);
+  border-left: 4px solid var(--yellow);
+  padding: 14px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.question-image {
+  max-width: 100%;
+  max-height: 350px;
+  object-fit: contain;
+  margin: 15px 0;
+  border-radius: 12px;
+  display: block;
+  border: 1px solid var(--card-border);
+  background: #181924;
+}
+.options {display:grid;gap:10px;margin:18px 0}
+.option {
+  padding:14px 16px;border:1px solid var(--card-border);
+  border-radius:12px;background:#181924;cursor:pointer;transition: 0.2s;
+  font-size: 14px;
+}
+.option:hover {border-color:var(--purple);background:rgba(140, 122, 230, 0.1)}
+.option.selected {border-color:var(--purple);background:rgba(140, 122, 230, 0.2);font-weight: 500;}
+.option.correct {border-color:var(--green);background:rgba(46, 213, 115, 0.2);color: #2ed573;font-weight: 600;}
+.option.wrong {border-color:var(--red);background:rgba(255, 71, 87, 0.2);color: #ff4757;font-weight: 600;}
+.answer-note {padding:14px;border-radius:12px;background:rgba(140, 122, 230, 0.15);margin-top:12px;font-size:13.5px;line-height: 1.5;}
+.field {margin-bottom:16px}
+.field label {display:block;font-weight:600;font-size:13px;margin-bottom:6px;color:var(--text)}
+.field textarea {min-height:90px;resize:vertical}
+.row-fields {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.empty {text-align:center;padding:50px 20px;color:var(--muted);font-size: 15px;}
+.hidden {display:none!important}
+.footer {margin-top:40px;color:var(--muted);text-align:center;font-size:12px}
+#toast {
+  position:fixed;bottom:25px;right:25px;background:var(--purple);color:white;
+  padding:14px 22px;border-radius:14px;display:none;z-index:100;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);font-size: 14px;
+}
+.timer-badge {
+  background: var(--red); color: white; padding: 6px 12px; border-radius: 8px; font-weight: bold; font-size: 14px;
+}
+.btn-group {
+  display: flex; gap: 8px; margin-top: 15px;
+}
+.btn-group .btn { flex: 1; text-align: center; padding: 10px 8px; font-size: 13px; }
 
+.question-manage-item {
+  background: #181924;
+  border: 1px solid var(--card-border);
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+.question-manage-text {
+  flex: 1;
+  font-size: 13.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media(max-width:900px) {
+  .sidebar {width:200px}
+  .main {padding:20px}
+  .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px) {
+  .layout {display:block}
+  .sidebar {width:100%;padding:15px}
+  .logo-small,.nav-title {display:none}
+  .nav-list {display:flex;overflow-x:auto;gap:6px;margin-top:10px}
+  .nav {white-space:nowrap;padding:10px 12px;font-size:12px}
+  .main {padding:15px}
+  .hero {padding:24px}
+  .hero-art {font-size:42px}
+  .grid {grid-template-columns:1fr}
+  .row-fields {grid-template-columns:1fr}
+  .topbar h2 {font-size:18px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="logo">OZP <span>NEXUS</span></div>
+    <div class="logo-small">ҰБТ / ОЗП ДАЙЫНДЫҚ ПЛАТФОРМАСЫ</div>
+    <div class="nav-list">
+      <div class="nav active" data-page="home">🏠 Басты бет</div>
+      <div class="nav" data-page="subjects">📚 Пәндер</div>
+      <div class="nav" data-page="test">✍️ Тест тапсыру</div>
+      <div class="nav" data-page="context-test">📑 Контекстік тест</div>
+      <div class="nav" data-page="mistakes">🔁 Қателерім</div>
+      <div class="nav" data-page="builder">➕ Сұрақ қосу</div>
+      <div class="nav" data-page="import">📂 Файлмен жұмыс</div>
+    </div>
+    <div class="nav-title">ЖҮЙЕ ЖӘНЕ СЕАНС</div>
+    <div class="card" style="padding:15px; box-shadow:none; background:#181924; font-size: 12px;">
+      <div class="muted">Кірген уақыт:</div>
+      <div id="sessionIn" style="font-weight:600; margin-bottom:8px; color:var(--text);">-</div>
+      <div class="muted">Соңғы шыққан:</div>
+      <div id="sessionOut" style="font-weight:600; color:var(--text);">-</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h2 id="pageTitle">Қайта дайындыққа қош келдің!</h2>
+        <p>Әрбір орындалған тест – биік шыңға апарар бір қадам.</p>
+      </div>
+      <div class="avatar">🎯</div>
+    </div>
+
+    <!-- БАСТЫ БЕТ -->
+    <section id="page-home">
+      <div class="hero">
+        <div>
+          <h1>Біліміңді жаңа<br>деңгейге көтер! ✨</h1>
+          <p>OZP NEXUS — суреттермен, контекстік мәтіндермен және жеке таймермен толықтырылған интерактивті дайындық алаңы.</p>
+          <button class="btn" style="background:white; color:var(--bg);" onclick="showPage('test')">Тестті бастау →</button>
+        </div>
+        <div class="hero-art">📊</div>
+      </div>
+
+      <div class="grid stats">
+        <div class="card">
+          <div class="subject-icon lilac">📚</div>
+          <div class="muted">Барлық сұрақтар</div>
+          <div class="stat" id="statTotal">0</div>
+          <div class="muted">Жалпы база</div>
+        </div>
+        <div class="card">
+          <div class="subject-icon mint">📈</div>
+          <div class="muted">Прогресс / Дәлдік</div>
+          <div class="stat" id="statAccuracy">0%</div>
+          <div class="progress"><div id="accuracyBar" style="width:0%"></div></div>
+        </div>
+        <div class="card">
+          <div class="subject-icon rose">📉</div>
+          <div class="muted">Регресс / Қате көрсеткіші</div>
+          <div class="stat" id="statRegression" style="color:var(--red)">0%</div>
+          <div class="progress"><div id="regressionBar" style="background:var(--red); width:0%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ПӘНДЕР -->
+    <section id="page-subjects" class="hidden">
+      <div class="section-head"><h2>Барлық пәндер тізімі</h2></div>
+      <div class="grid">
+        <div class="card subject-card">
+          <div class="subject-icon lilac">💻</div>
+          <h3>Информатика</h3>
+          <p class="muted" id="infoCount">0 сұрақ</p>
+          <div class="btn-group">
+            <button class="btn" onclick="startTest('Информатика')">Тест бастау</button>
+            <button class="btn btn-light" onclick="openBuilderWithSubject('Информатика')">➕ Сұрақ қосу</button>
+          </div>
+        </div>
+        <div class="card subject-card">
+          <div class="subject-icon rose">📐</div>
+          <h3>Математика</h3>
+          <p class="muted" id="mathCount">0 сұрақ</p>
+          <div class="btn-group">
+            <button class="btn" onclick="startTest('Математика')">Тест бастау</button>
+            <button class="btn btn-light" onclick="openBuilderWithSubject('Математика')">➕ Сұрақ қосу</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ТЕСТ ТАПСЫРУ -->
+    <section id="page-test" class="hidden">
+      <div class="section-head">
+        <h2>Тест тапсыру</h2>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div id="timerDisplay" class="timer-badge hidden">⏱ <span id="timeLeft">00:00</span></div>
+          <span class="tag" id="testProgress">Дайындық</span>
+        </div>
+      </div>
+      <div class="toolbar" id="testToolbar">
+        <select id="testSubject">
+          <option value="Барлығы">Барлық пән</option>
+          <option value="Информатика">Информатика</option>
+          <option value="Математика">Математика</option>
+        </select>
+        <select id="testAmount">
+          <option value="5">5 сұрақ</option>
+          <option value="10">10 сұрақ</option>
+          <option value="20">20 сұрақ</option>
+          <option value="30">30 сұрақ</option>
+          <option value="all">Барлық сұрақ</option>
+        </select>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <label style="font-size:13px; font-weight:600; white-space:nowrap;">Уақыт (мин):</label>
+          <input type="number" id="testTimeLimit" value="10" min="1" max="120" style="width:70px; padding:10px;">
+        </div>
+        <button class="btn" onclick="beginTest()">Тестті бастау</button>
+      </div>
+      <div id="testArea">
+        <div class="empty">Пәнді және уақытты таңдап, «Тестті бастау» түймесін басыңыз.</div>
+      </div>
+    </section>
+
+    <!-- КОНТЕКСТІК ТЕСТ -->
+    <section id="page-context-test" class="hidden">
+      <div class="section-head">
+        <h2>Контекстік сұрақтар тесті 📑</h2>
+        <span class="tag" id="contextProgress">Дайындық</span>
+      </div>
+      <div class="toolbar" id="contextToolbar">
+        <select id="contextSubjectSelect" onchange="updateContextVariantOptions()">
+          <option value="Барлығы">Барлық пән</option>
+          <option value="Информатика">Информатика</option>
+          <option value="Математика">Математика</option>
+        </select>
+        <select id="contextVariantSelect">
+          <option value="all">Барлық нұсқалар</option>
+        </select>
+        <button class="btn" onclick="beginContextTest()">Контекст тестті бастау</button>
+      </div>
+      <div id="contextTestArea">
+        <div class="empty">Пән мен нұсқаны таңдап, «Контекст тестті бастау» түймесін басыңыз.</div>
+      </div>
+    </section>
+
+    <!-- ҚАТЕЛЕРМЕН ЖҰМЫС -->
+    <section id="page-mistakes" class="hidden">
+      <div class="section-head"><h2>Қателеріммен жұмыс 🔁</h2></div>
+      <p class="muted">Қате жіберген сұрақтарды қайталау арқылы біліміңізді жақсартыңыз.</p>
+      <div class="toolbar">
+        <button class="btn" onclick="startMistakes()">Қателер тестін бастау</button>
+        <button class="btn btn-danger" onclick="clearMistakes()">Қателерді тазалау</button>
+      </div>
+      <div id="mistakeList"></div>
+    </section>
+
+    <!-- СҰРАҚ ҚОСУ -->
+    <section id="page-builder" class="hidden">
+      <div class="section-head"><h2>Өз сұрағыңды құрастыр ✏️</h2></div>
+      <div class="card">
+        <form id="questionForm">
+          <div class="row-fields">
+            <div class="field">
+              <label for="qSubject">Пән</label>
+              <select id="qSubject">
+                <option value="Информатика">Информатика</option>
+                <option value="Математика">Математика</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="qTopic">Тақырып</label>
+              <input id="qTopic" placeholder="Мысалы: Алгоритмдер">
+            </div>
+          </div>
+
+          <!-- КОНТЕКСТ ЖӘНЕ НҰСҚА АТАУЫ/НӨМІРІ -->
+          <div class="row-fields">
+            <div class="field" style="flex: 2;">
+              <label for="qContext">Контекст (ортақ мәтін, егер контекстік сұрақ болса)</label>
+              <textarea id="qContext" placeholder="Бірнеше сұраққа ортақ мәтін/шарт осында жазылады..."></textarea>
+            </div>
+            <div class="field" style="flex: 1;">
+              <label for="qVariant">Контекст нұсқасы (мысалы: 1-нұсқа)</label>
+              <input id="qVariant" placeholder="Мысалы: 1-нұсқа">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="qText">Сұрақ мәтіні *</label>
+            <textarea id="qText" required placeholder="Сұрақты осында жазыңыз..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="qImageFile">Сурет жүктеу (көрінетін болады)</label>
+            <input type="file" id="qImageFile" accept="image/*">
+            <div id="previewContainer" style="margin-top:10px;"></div>
+          </div>
+
+          <div class="row-fields">
+            <div class="field"><label>А нұсқасы *</label><input id="opt0" required placeholder="А жауабы"></div>
+            <div class="field"><label>В нұсқасы *</label><input id="opt1" required placeholder="В жауабы"></div>
+            <div class="field"><label>С нұсқасы *</label><input id="opt2" required placeholder="С жауабы"></div>
+            <div class="field"><label>D нұсқасы *</label><input id="opt3" required placeholder="D жауабы"></div>
+          </div>
+
+          <div class="field">
+            <label for="qCorrect">Дұрыс жауап</label>
+            <select id="qCorrect">
+              <option value="0">А нұсқасы</option>
+              <option value="1">В нұсқасы</option>
+              <option value="2">С нұсқасы</option>
+              <option value="3">D нұсқасы</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="qExplanation">Түсіндірме (шешу жолы)</label>
+            <textarea id="qExplanation" placeholder="Дұрыс жауаптың түсіндірмесі..."></textarea>
+          </div>
+
+          <button class="btn" type="submit">＋ Сұрақты сақтау</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ИМПОРТ / ЭКСПОРТ ЖӘНЕ БАЗАНЫ БАСҚАРУ -->
+    <section id="page-import" class="hidden">
+      <div class="section-head"><h2>Файлмен жұмыс және базаны басқару 📂</h2></div>
+      
+      <!-- ЖЕКЕЛЕГЕН СҰРАҚТАРДЫ ӨШІРУ ЖӘНЕ БАСҚАРУ -->
+      <div class="card" style="margin-bottom:20px;">
+        <h3>📋 Барлық сұрақтар базасы (Жеке өшіру)</h3>
+        <p class="muted">Төмендегі тізімнен керекті сұрақты таңдап өшіре аласыз:</p>
+        <div id="allQuestionsManageList" style="max-height: 300px; overflow-y: auto; margin-top: 15px;">
+          <!-- Сұрақтар осы жерге шығады -->
+        </div>
+      </div>
+
+      <!-- БАРЛЫҚ СҰРАҚТАРДЫ ТОЛЫҚ ТАЗАРТУ -->
+      <div class="card" style="margin-bottom:20px; border-color: rgba(255,71,87,0.4);">
+        <h3 style="color: var(--red);">⚠️ Базаны толығымен тазарту</h3>
+        <p class="muted">Барлық сұрақтар мен контексттерді бір рет басу арқылы толығымен өшіріп, нөлдеу үшін төмендегі батырманы басыңыз.</p>
+        <button class="btn btn-danger" onclick="clearAllQuestions()">🗑 Барлық сұрақтар базасын өшіру (Тазарту)</button>
+      </div>
+
+      <div class="card" style="margin-bottom:20px;">
+        <h3>Деректерді сақтау және басқа адамға жіберу</h3>
+        <p class="muted">Өзіңіз қосқан сұрақтарды басқа құрылғыға немесе басқа адамға жіберу үшін JSON файлы түрінде жүктеп алыңыз.</p>
+        <button class="btn" onclick="exportJSON()">📥 Сұрақтарды экспорттау (JSON көшіріп алу)</button>
+      </div>
+
+      <div class="card">
+        <h3>JSON файлын жүктеу (Импорт)</h3>
+        <p class="muted">Дайын сұрақтар JSON файлын сайтқа енгізіңіз.</p>
+        <div class="field">
+          <label for="importSubject">Пән (файлда көрсетілмесе қолданылады)</label>
+          <select id="importSubject">
+            <option>Информатика</option>
+            <option>Математика</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="jsonFile">JSON файл</label>
+          <input type="file" id="jsonFile" accept=".json,application/json">
+        </div>
+        <button class="btn" onclick="importJSON()">📂 Файлды импорттау</button>
+        <div id="importStatus" class="muted" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <div class="footer">OZP NEXUS · Өзіңе сен, күн сайын дамы 🌸</div>
+  </main>
+</div>
+<div id="toast"></div>
+
+<script>
+const STATS_KEY = "ozp_nexus_stats_v4";
+const MISTAKE_KEY = "ozp_nexus_mistakes_v4";
+const SESSION_KEY = "ozp_nexus_session_v4";
+
+let db = null;
+let questions = [];
+let stats = loadStorage(STATS_KEY, {correct:0, answered:0, tests:0, wrong:0});
+let mistakes = loadStorage(MISTAKE_KEY, []);
+let currentTest = [];
+let currentIndex = 0;
+let testCorrect = 0;
+let testAnswered = false;
+let uploadedImageBase64 = "";
+
+let timerInterval = null;
+let secondsLeft = 0;
+
+// IndexedDB базасын іске қосу (мыңдаған сұрақ пен сурет сыю үшін)
+function initDB() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open("OZPNexusDB", 1);
+    request.onerror = event => reject(event.target.error);
+    request.onsuccess = event => {
+      db = event.target.result;
+      resolve(db);
+    };
+    request.onupgradeneeded = event => {
+      const database = event.target.result;
+      if (!database.objectStoreNames.contains("questions")) {
+        database.createObjectStore("questions", { keyPath: "id" });
+      }
+    };
+  });
+}
+
+// Сеанс уақыты
+let sessionData = loadStorage(SESSION_KEY, {in: new Date().toLocaleString(), out: "-"});
+sessionData.in = new Date().toLocaleString();
+localStorage.setItem(SESSION_KEY, JSON.stringify(sessionData));
+
+window.addEventListener("beforeunload", () => {
+  sessionData.out = new Date().toLocaleString();
+  localStorage.setItem(SESSION_KEY, JSON.stringify(sessionData));
+});
+
+document.getElementById("sessionIn").textContent = sessionData.in;
+document.getElementById("sessionOut").textContent = sessionData.out;
+
+// Сурет жүктеу (Автоматты түрде сығымдау)
+document.getElementById("qImageFile").addEventListener("change", function(e) {
+  const file = e.target.files[0];
+  const preview = document.getElementById("previewContainer");
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = function(uploadEvent) {
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement('canvas');
+        const MAX_WIDTH = 800;
+        const MAX_HEIGHT = 800;
+        let width = img.width;
+        let height = img.height;
+
+        if (width > height) {
+          if (width > MAX_WIDTH) {
+            height *= MAX_WIDTH / width;
+            width = MAX_WIDTH;
+          }
+        } else {
+          if (height > MAX_HEIGHT) {
+            width *= MAX_HEIGHT / height;
+            height = MAX_HEIGHT;
+          }
+        }
+
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        
+        uploadedImageBase64 = canvas.toDataURL('image/jpeg', 0.75);
+        preview.innerHTML = '<img src="' + uploadedImageBase64 + '" style="max-height:120px; border-radius:8px; border:1px solid var(--card-border);">';
+      };
+      img.src = uploadEvent.target.result;
+    };
+    reader.readAsDataURL(file);
+  } else {
+    uploadedImageBase64 = "";
+    preview.innerHTML = "";
+  }
+});
+
+function loadStorage(key, fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
+  } catch(e) { return fallback; }
+}
+
+function saveStatsAndMistakes() {
+  localStorage.setItem(STATS_KEY, JSON.stringify(stats));
+  localStorage.setItem(MISTAKE_KEY, JSON.stringify(mistakes));
+  updateDashboard();
+  updateContextVariantOptions();
+}
+
+// IndexedDB-ге сұрақты сақтау
+function dbAddQuestion(q) {
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction(["questions"], "readwrite");
+    const store = transaction.objectStore("questions");
+    const request = store.put(q);
+    request.onsuccess = () => resolve();
+    request.onerror = event => reject(event.target.error);
+  });
+}
+
+// IndexedDB-ден барлық сұрақтарды алу
+function dbGetAllQuestions() {
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction(["questions"], "readonly");
+    const store = transaction.objectStore("questions");
+    const request = store.getAll();
+    request.onsuccess = event => resolve(event.target.result);
+    request.onerror = event => reject(event.target.error);
+  });
+}
+
+// IndexedDB-ден сұрақты өшіру
+function dbDeleteQuestion(id) {
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction(["questions"], "readwrite");
+    const store = transaction.objectStore("questions");
+    const request = store.delete(id);
+    request.onsuccess = () => resolve();
+    request.onerror = event => reject(event.target.error);
+  });
+}
+
+// IndexedDB-ні толық тазарту
+function dbClearAll() {
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction(["questions"], "readwrite");
+    const store = transaction.objectStore("questions");
+    const request = store.clear();
+    request.onsuccess = () => resolve();
+    request.onerror = event => reject(event.target.error);
+  });
+}
+
+async function refreshQuestions() {
+  if (!db) return;
+  questions = await dbGetAllQuestions();
+  updateDashboard();
+  updateContextVariantOptions();
+}
+
+function toast(message) {
+  const el = document.getElementById("toast");
+  el.textContent = message;
+  el.style.display = "block";
+  setTimeout(() => el.style.display = "none", 3000);
+}
+
+function showPage(name) {
+  if(timerInterval) clearInterval(timerInterval);
+  document.querySelectorAll("main section").forEach(s => s.classList.add("hidden"));
+  document.getElementById("page-" + name).classList.remove("hidden");
+  document.querySelectorAll(".nav").forEach(n => n.classList.toggle("active", n.dataset.page === name));
+  
+  const titles = {
+    home:"Басты бет",
+    subjects:"Пәндер",
+    test:"Тест тапсыру",
+    "context-test":"Контекстік сұрақтар тесті",
+    mistakes:"Қателеріммен жұмыс",
+    builder:"Сұрақ құрастыру",
+    import:"Файлмен жұмыс"
+  };
+  document.getElementById("pageTitle").textContent = titles[name] || "OZP NEXUS";
+  if (name === "mistakes") renderMistakes();
+  if (name === "context-test") updateContextVariantOptions();
+  if (name === "import") renderManageQuestions();
+  updateDashboard();
+}
+
+document.querySelectorAll(".nav").forEach(n => {
+  n.addEventListener("click", () => showPage(n.dataset.page));
+});
+
+function updateDashboard() {
+  const info = questions.filter(q => q.subject === "Информатика").length;
+  const math = questions.filter(q => q.subject === "Математика").length;
+  document.getElementById("statTotal").textContent = questions.length;
+  
+  const accuracy = stats.answered ? Math.round(stats.correct / stats.answered * 100) : 0;
+  const regression = stats.answered ? Math.round((stats.wrong || mistakes.length) / stats.answered * 100) : 0;
+
+  document.getElementById("statAccuracy").textContent = accuracy + "%";
+  document.getElementById("accuracyBar").style.width = accuracy + "%";
+  
+  document.getElementById("statRegression").textContent = regression + "%";
+  document.getElementById("regressionBar").style.width = regression + "%";
+
+  document.getElementById("infoCount").textContent = info + " сұрақ";
+  document.getElementById("mathCount").textContent = math + " сұрақ";
+}
+
+// БАРЛЫҚ СҰРАҚТАРДЫ ӨШІРУ (НӨЛДЕУ)
+async function clearAllQuestions() {
+  if (confirm("Назар аударыңыз! Барлық сұрақ пен қателер тізімі толығымен өшіріледі. Растайсыз ба?")) {
+    await dbClearAll();
+    mistakes = [];
+    stats = {correct: 0, answered: 0, tests: 0, wrong: 0};
+    saveStatsAndMistakes();
+    await refreshQuestions();
+    toast("Барлық сұрақтар базасы сәтті тазартылды! 🗑");
+    setTimeout(() => location.reload(), 1000);
+  }
+}
+
+// Пән бойынша тест бастау
+function startTest(subjectName) {
+  showPage('test');
+  document.getElementById('testSubject').value = subjectName;
+  beginTest();
+}
+
+// Пән таңдап барып сұрақ қосу
+function openBuilderWithSubject(subjectName) {
+  showPage('builder');
+  document.getElementById('qSubject').value = subjectName;
+}
+
+// Сұрақ сақтау 
+document.getElementById("questionForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+  const q = {
+    id: "q_" + Date.now() + "_" + Math.random().toString(36).slice(2,7),
+    subject: document.getElementById("qSubject").value,
+    topic: document.getElementById("qTopic").value,
+    context: document.getElementById("qContext").value.trim(),
+    variant: document.getElementById("qVariant").value.trim() || "1-нұсқа",
+    text: document.getElementById("qText").value,
+    options: [0,1,2,3].map(i => document.getElementById("opt"+i).value),
+    correct: Number(document.getElementById("qCorrect").value),
+    explanation: document.getElementById("qExplanation").value,
+    image: uploadedImageBase64
+  };
+
+  if (!q.text.trim() || q.options.length < 2) {
+    toast("Сұрақ пен кемінде екі жауап нұсқасын толтырыңыз!");
+    return;
+  }
+
+  await dbAddQuestion(q);
+  await refreshQuestions();
+  this.reset();
+  uploadedImageBase64 = "";
+  document.getElementById("previewContainer").innerHTML = "";
+  toast("Сұрақ сәтті сақталды! ✅");
+});
+
+// Таймер
+function startTimer(minutes) {
+  secondsLeft = minutes * 60;
+  const timerBadge = document.getElementById("timerDisplay");
+  const timeLeftEl = document.getElementById("timeLeft");
+  timerBadge.classList.remove("hidden");
+
+  if(timerInterval) clearInterval(timerInterval);
+
+  timerInterval = setInterval(() => {
+    if(secondsLeft <= 0) {
+      clearInterval(timerInterval);
+      alert("Уақыт аяқталды!");
+      finishTest();
+      return;
+    }
+    secondsLeft--;
+    let m = Math.floor(secondsLeft / 60);
+    let s = secondsLeft % 60;
+    timeLeftEl.textContent = (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
+  }, 1000);
+}
+
+function beginTest() {
+  const subject = document.getElementById("testSubject").value;
+  const amountVal = document.getElementById("testAmount").value;
+  const timeMins = Number(document.getElementById("testTimeLimit").value) || 10;
+  
+  let pool = questions.filter(q => subject === "Барлығы" || q.subject === subject);
+  if (!pool.length) {
+    document.getElementById("testArea").innerHTML = '<div class="empty">Бұл пәнде сұрақтар жоқ.</div>';
+    return;
+  }
+
+  pool = pool.sort(() => Math.random() - 0.5);
+  let limit = amountVal === "all" ? pool.length : Math.min(Number(amountVal), pool.length);
+
+  currentTest = pool.slice(0, limit);
+  currentIndex = 0; 
+  testCorrect = 0; 
+  testAnswered = false;
+  
+  startTimer(timeMins);
+  showQuestion();
+}
+
+// КОНТЕКСТІК ТЕСТ НҰСҚАЛАРЫН ТАҢДАУ БАТЫРМАСЫН ДИНАМИКАЛЫҚ ЖАРУ
+function getContextVariants(subject) {
+  let contextQuestions = questions.filter(q => q.context && q.context.trim() !== "" && (subject === "Барлығы" || q.subject === subject));
+  let variantsSet = new Set();
+  
+  contextQuestions.forEach(q => {
+    variantsSet.add(q.variant || "1-нұсқа");
+  });
+  
+  return Array.from(variantsSet);
+}
+
+function updateContextVariantOptions() {
+  const subject = document.getElementById("contextSubjectSelect").value;
+  const variantSelect = document.getElementById("contextVariantSelect");
+  const variants = getContextVariants(subject);
+
+  variantSelect.innerHTML = '<option value="all">Барлық нұсқалар</option>';
+  variants.forEach(v => {
+    let opt = document.createElement("option");
+    opt.value = v;
+    opt.textContent = v;
+    variantSelect.appendChild(opt);
+  });
+}
+
+// КОНТЕКСТІК ТЕСТ БАСТАУ (Рандомсыз, өз жазған нұсқасы бойынша)
+function beginContextTest() {
+  const subject = document.getElementById("contextSubjectSelect").value;
+  const variantVal = document.getElementById("contextVariantSelect").value;
+  
+  let pool = questions.filter(q => q.context && q.context.trim() !== "" && (subject === "Барлығы" || q.subject === subject));
+
+  if (variantVal !== "all") {
+    pool = pool.filter(q => (q.variant || "1-нұсқа") === variantVal);
+  }
+
+  if (!pool.length) {
+    document.getElementById("contextTestArea").innerHTML = '<div class="empty">Таңдалған нұсқа бойынша контекстік сұрақтар табылмады.</div>';
+    return;
+  }
+
+  currentTest = pool;
+  currentIndex = 0; 
+  testCorrect = 0; 
+  testAnswered = false;
+
+  document.getElementById("contextTestArea").innerHTML = `
+    <div class="section-head" style="margin-top:0;">
+      <span class="tag" id="contextTestProgress">1 / ${currentTest.length}</span>
+    </div>
+    <div id="contextActiveArea"></div>
+  `;
+  showContextQuestion();
+}
+
+function showContextQuestion() {
+  const area = document.getElementById("contextActiveArea");
+  if (currentIndex >= currentTest.length) {
+    finishTest();
+    return;
+  }
+  const q = currentTest[currentIndex];
+  testAnswered = false;
+  const progressEl = document.getElementById("contextTestProgress");
+  if (progressEl) progressEl.textContent = (currentIndex + 1) + " / " + currentTest.length;
+
+  let imageHTML = q.image ? '<img src="' + q.image + '" class="question-image" alt="Сурет">' : '';
+  let optionsHTML = q.options.map((o,i) =>
+    '<div class="option" id="option-' + i + '" onclick="chooseContextAnswer(' + i + ')">' +
+    '<b>' + String.fromCharCode(65+i) + '.</b> ' + escapeHtml(o) + '</div>'
+  ).join("");
+
+  area.innerHTML =
+    '<div class="card question-card">' +
+      '<div class="context-box"><b>📖 Ортақ контекст (' + escapeHtml(q.variant || "1-нұсқа") + '):</b><br>' + escapeHtml(q.context) + '</div>' +
+      '<div class="question-top"><span class="tag">' + escapeHtml(q.subject) + '</span><span class="muted">' + (currentIndex+1) + '-сұрақ</span></div>' +
+      '<h3 style="line-height:1.5; font-size:17px;">' + escapeHtml(q.text) + '</h3>' +
+      imageHTML +
+      '<div class="options">' + optionsHTML + '</div>' +
+      '<div id="answerNote"></div>' +
+      '<button id="nextBtn" class="btn" style="margin-top:15px" onclick="nextContextQuestion()" disabled>Келесі сұрақ →</button>' +
+    '</div>';
+}
+
+function chooseContextAnswer(index) {
+  if (testAnswered) return;
+  testAnswered = true;
+  const q = currentTest[currentIndex];
+  const note = document.getElementById("answerNote");
+  document.querySelectorAll(".option").forEach(el => el.style.pointerEvents = "none");
+  const selected = document.getElementById("option-" + index);
+
+  if (index === q.correct) {
+    selected.classList.add("correct");
+    testCorrect++;
+    stats.correct++;
+    note.innerHTML = '<div class="answer-note" style="background:rgba(46, 213, 115, 0.2); color:#2ed573;">✅ <b>Дұрыс!</b></div>';
+  } else {
+    selected.classList.add("wrong");
+    document.getElementById("option-" + q.correct).classList.add("correct");
+    stats.wrong = (stats.wrong || 0) + 1;
+    if (!mistakes.includes(q.id)) mistakes.push(q.id);
+    note.innerHTML = '<div class="answer-note" style="background:rgba(255, 71, 87, 0.2); color:#ff4757;">❌ <b>Қате!</b></div>';
+  }
+  stats.answered++;
+  document.getElementById("nextBtn").disabled = false;
+  saveStatsAndMistakes();
+}
+
+function nextContextQuestion() {
+  currentIndex++;
+  showContextQuestion();
+}
+
+function showQuestion() {
+  const area = document.getElementById("testArea");
+  if (currentIndex >= currentTest.length) {
+    finishTest();
+    return;
+  }
+  
+  const q = currentTest[currentIndex];
+  testAnswered = false;
+  document.getElementById("testProgress").textContent = (currentIndex + 1) + " / " + currentTest.length;
+
+  let contextHTML = q.context ? '<div class="context-box"><b>📖 Контекст:</b><br>' + escapeHtml(q.context) + '</div>' : '';
+  let imageHTML = q.image ? '<img src="' + q.image + '" class="question-image" alt="Сурет">' : '';
+  let optionsHTML = q.options.map((o,i) =>
+    '<div class="option" id="option-' + i + '" onclick="chooseAnswer(' + i + ')">' +
+    '<b>' + String.fromCharCode(65+i) + '.</b> ' + escapeHtml(o) + '</div>'
+  ).join("");
+
+  area.innerHTML =
+    '<div class="card question-card">' +
+      '<div class="question-top"><span class="tag">' + escapeHtml(q.subject) + '</span><span class="muted">' + (currentIndex+1) + '-сұрақ</span></div>' +
+      contextHTML +
+      '<h3 style="line-height:1.5; font-size:17px;">' + escapeHtml(q.text) + '</h3>' +
+      imageHTML +
+      '<div class="options">' + optionsHTML + '</div>' +
+      '<div id="answerNote"></div>' +
+      '<div style="display:flex;justify-content:space-between;gap:10px;margin-top:20px">' +
+      '<button class="btn btn-light" onclick="endTestEarly()">Тестті тоқтату</button>' +
+      '<button id="nextBtn" class="btn" onclick="nextQuestion()" disabled>' +
+      (currentIndex === currentTest.length-1 ? 'Нәтижені көру' : 'Келесі сұрақ →') +
+      '</button></div>' +
+    '</div>';
+}
+
+function chooseAnswer(index) {
+  if (testAnswered) return;
+  testAnswered = true;
+  const q = currentTest[currentIndex];
+  const note = document.getElementById("answerNote");
+  
+  document.querySelectorAll(".option").forEach(el => el.style.pointerEvents = "none");
+  const selected = document.getElementById("option-" + index);
+
+  if (index === q.correct) {
+    selected.classList.add("correct");
+    testCorrect++;
+    stats.correct++;
+    note.innerHTML = '<div class="answer-note" style="background:rgba(46, 213, 115, 0.2); color:#2ed573;">✅ <b>Дұрыс!</b>' + (q.explanation ? '<br>' + escapeHtml(q.explanation) : '') + '</div>';
+  } else {
+    selected.classList.add("wrong");
+    document.getElementById("option-" + q.correct).classList.add("correct");
+    stats.wrong = (stats.wrong || 0) + 1;
+    if (!mistakes.includes(q.id)) mistakes.push(q.id);
+    note.innerHTML = '<div class="answer-note" style="background:rgba(255, 71, 87, 0.2); color:#ff4757;">❌ <b>Қате!</b> Дұрыс жауап: <b>' + String.fromCharCode(65 + q.correct) + '</b></div>';
+  }
+
+  stats.answered++;
+  document.getElementById("nextBtn").disabled = false;
+  saveStatsAndMistakes();
+}
+
+function nextQuestion() {
+  currentIndex++;
+  showQuestion();
+}
+
+function finishTest() {
+  if(timerInterval) clearInterval(timerInterval);
+  document.getElementById("timerDisplay").classList.add("hidden");
+
+  const area = document.getElementById("testArea");
+  const total = currentTest.length;
+  const percent = total ? Math.round(testCorrect / total * 100) : 0;
+  stats.tests++;
+  saveStatsAndMistakes();
+
+  const resultHTML = 
+    '<div class="card" style="text-align:center;padding:40px">' +
+      '<div style="font-size:64px; margin-bottom:10px">🎉</div><h2>Тест аяқталды!</h2>' +
+      '<div class="stat">' + testCorrect + ' / ' + total + '</div>' +
+      '<p class="muted">Нәтиже дәлдігі (Прогресс): ' + percent + '%</p>' +
+      '<button class="btn" style="margin-top:20px" onclick="showPage(\'test\')">Қайта оралу</button>' +
+    '</div>';
+
+  if (area && !document.getElementById("page-test").classList.contains("hidden")) {
+    area.innerHTML = resultHTML;
+  } else {
+    const contextArea = document.getElementById("contextTestArea");
+    if(contextArea) contextArea.innerHTML = resultHTML;
+  }
+}
+
+function endTestEarly() {
+  if (confirm("Тестті тоқтатуды растайсыз ба?")) finishTest();
+}
+
+function renderMistakes() {
+  const area = document.getElementById("mistakeList");
+  const list = questions.filter(q => mistakes.includes(q.id));
+  if (!list.length) {
+    area.innerHTML = '<div class="empty">Қателер тізімі бос. Бұл керемет көрсеткіш! 🌟</div>';
+    return;
+  }
+  area.innerHTML = list.map(q =>
+    '<div class="card question-card">' +
+      '<span class="tag">' + escapeHtml(q.subject) + '</span>' +
+      '<h3 style="margin:10px 0">' + escapeHtml(q.text) + '</h3>' +
+      (q.image ? '<img src="' + q.image + '" class="question-image">' : '') +
+      '<div style="display:flex; gap:10px; margin-top:15px; flex-wrap:wrap;">' +
+        '<button class="btn btn-light" onclick="removeMistake(\'' + q.id + '\')">Тізімнен алып тастау</button>' +
+        '<button class="btn btn-danger" onclick="deleteQuestion(\'' + q.id + '\')">🗑 Базадан толығымен өшіру</button>' +
+      '</div>' +
+    '</div>'
+  ).join("");
+}
+
+function renderManageQuestions() {
+  const area = document.getElementById("allQuestionsManageList");
+  if (!questions.length) {
+    area.innerHTML = '<div class="empty">Базада өшіретін сұрақтар жоқ.</div>';
+    return;
+  }
+  area.innerHTML = questions.map((q, idx) => `
+    <div class="question-manage-item">
+      <div class="question-manage-text">
+        <b>${idx + 1}. [${escapeHtml(q.subject)}]</b> ${escapeHtml(q.text)} ${q.context ? '<i>(Контекст: ' + escapeHtml(q.variant || '1-нұсқа') + ')</i>' : ''}
+      </div>
+      <button class="btn btn-danger" style="padding: 6px 12px; font-size: 12px;" onclick="deleteQuestion('${q.id}')">🗑 Өшіру</button>
+    </div>
+  `).join("");
+}
+
+function removeMistake(id) {
+  mistakes = mistakes.filter(x => x !== id);
+  saveStatsAndMistakes(); 
+  renderMistakes();
+}
+
+async function deleteQuestion(id) {
+  if (confirm("Бұл сұрақты базадан толығымен өшіруді растайсыз ба?")) {
+    await dbDeleteQuestion(id);
+    mistakes = mistakes.filter(mId => mId !== id);
+    saveStatsAndMistakes();
+    await refreshQuestions();
+    toast("Сұрақ базадан сәтті өшірілді! 🗑");
+    renderMistakes();
+    renderManageQuestions();
+  }
+}
+
+function clearMistakes() {
+  if (confirm("Қателер тізімін тазалауды растайсыз ба?")) {
+    mistakes = []; 
+    saveStatsAndMistakes(); 
+    renderMistakes();
+  }
+}
+
+function startMistakes() {
+  const pool = questions.filter(q => mistakes.includes(q.id));
+  if (!pool.length) {
+    toast("Қателер тізімі бос.");
+    return;
+  }
+  currentTest = pool.sort(() => Math.random() - 0.5);
+  currentIndex = 0; testCorrect = 0; testAnswered = false;
+  showPage("test");
+  showQuestion();
+}
+
+function exportJSON() {
+  if (!questions.length) {
+    toast("Экспорттайтын сұрақтар жоқ!");
+    return;
+  }
+  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(questions, null, 2));
+  const downloadAnchor = document.createElement('a');
+  downloadAnchor.setAttribute("href", dataStr);
+  downloadAnchor.setAttribute("download", "ozp_questions.json");
+  document.body.appendChild(downloadAnchor);
+  downloadAnchor.click();
+  downloadAnchor.remove();
+  toast("Файл жүктелді! 📥");
+}
+
+async function importJSON() {
+  const file = document.getElementById("jsonFile").files[0];
+  const status = document.getElementById("importStatus");
+  if (!file) { toast("Файлды таңдаңыз."); return; }
+  try {
+    const raw = await file.text();
+    const data = JSON.parse(raw);
+    let list = Array.isArray(data) ? data : (data.questions || data.items || []);
+    
+    const subject = document.getElementById("importSubject").value;
+    for (let i = 0; i < list.length; i++) {
+      let q = list[i];
+      let formattedQ = {
+        id: "imp_" + Date.now() + "_" + i + "_" + Math.random().toString(36).slice(2,5),
+        subject: q.subject || subject,
+        topic: q.topic || "",
+        context: q.context || "",
+        variant: q.variant || "1-нұсқа",
+        text: q.text || q.question || "",
+        options: q.options || [q.a, q.b, q.c, q.d],
+        correct: typeof q.correct === 'number' ? q.correct : 0,
+        image: q.image || ""
+      };
+      if (formattedQ.text.trim()) {
+        await dbAddQuestion(formattedQ);
+      }
+    }
+
+    await refreshQuestions();
+    status.textContent = "Сәтті импортталды: " + list.length + " сұрақ.";
+    toast("Сұрақтар қосылды! ✅");
+    renderManageQuestions();
+  } catch(err) {
+    status.textContent = "Қате: " + err.message;
+  }
+}
+
+function escapeHtml(str) {
+  return String(str ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+// Базаны іске қосып, қосымшаны жүктеу
+initDB().then(async () => {
+  await refreshQuestions();
+});
+</script>
+</body>
+</html>
